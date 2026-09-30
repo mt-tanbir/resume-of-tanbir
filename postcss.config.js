@@ -1,13 +1,12 @@
-const purgecss = require("@fullhuman/postcss-purgecss")({
-  content: ["./docs/*.html"],
-  defaultExtractor: (content) => content.match(/[A-Za-z0-9-_:/.]+/g) || [],
-});
-
+/**
+ * Tailwind CSS v4 uses the dedicated `@tailwindcss/postcss` plugin, which also
+ * handles @import inlining and vendor prefixing — so postcss-import and
+ * autoprefixer are no longer needed. Unused-class removal is built in, which
+ * replaces the old purgecss step.
+ */
 module.exports = {
-  plugins: [
-    require("postcss-import"),
-    require("tailwindcss"),
-    require("autoprefixer"),
-    ...(process.env.NODE_ENV === "build" ? [purgecss, require("cssnano")] : []),
-  ],
+  plugins: {
+    "@tailwindcss/postcss": {},
+    ...(process.env.NODE_ENV === "build" ? { cssnano: {} } : {}),
+  },
 };

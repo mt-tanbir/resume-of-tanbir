@@ -1,0 +1,36 @@
+/*
+ * Self-hosted webfonts — no external requests, so the page renders identically
+ * offline and when printed to PDF.
+ *
+ * Two families, both variable (one file each, latin subset from Google Fonts):
+ *   Space Grotesk — headings and the name. Geometric, slightly technical.
+ *   Inter         — body copy. High x-height, large apertures, built for UI text.
+ *
+ * Because these are variable fonts, a single file covers the whole weight range;
+ * `font-weight: 400 700` lets the browser interpolate instead of loading one
+ * file per weight. Dates use Inter's `tnum` feature for a flush date column.
+ *
+ * unicode-range is Google's `latin` subset.
+ */
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("./fonts/SpaceGrotesk-var.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+        U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("./fonts/Inter-var.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+        U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

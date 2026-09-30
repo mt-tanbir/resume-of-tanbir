@@ -1,32 +1,33 @@
 {
-  "name": "thomas-leon-highbaugh-resume",
-  "version": "3.1.0",
-  "description": "A tasteful, professional resume written using HTML & Tailwind.css. Based on Universal Resume Template",
-  "homepage": "https://github.com/Thomashighbaugh/resume",
+  "name": "resume-of-tanbir",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Résumé of Tanbir Mahmud — WordPress & front-end developer. Built with HTML and Tailwind CSS.",
+  "homepage": "https://mt-tanbir.github.io/resume-of-tanbir/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Thomashighbaugh/resume"
+    "url": "https://github.com/mt-tanbir/resume-of-tanbir"
   },
   "bugs": {
-    "url": "https://github.com/Thomashighbaugh/resume/issues"
+    "url": "https://github.com/mt-tanbir/resume-of-tanbir/issues"
   },
   "license": "MIT",
-  "author": "Thomas Leon Highbaugh <thighbaugh@zoho.com>",
+  "author": "Tanbir Mahmud <mtanbir.dev@gmail.com>",
+  "contributors": [
+    "Thomas Leon Highbaugh <thighbaugh@zoho.com> (original template: https://github.com/Thomashighbaugh/resume)"
+  ],
   "scripts": {
-    "serve": "concurrently \"postcss ./tailwind.css -o docs/build.css --watch\"  \"live-server ./docs \"",
+    "serve": "concurrently \"postcss ./tailwind.css -o docs/build.css --watch\" \"live-server ./docs\"",
     "build": "cross-env NODE_ENV=build postcss ./tailwind.css -o ./docs/build.css"
   },
-  "dependencies": {
-    "@fullhuman/postcss-purgecss": "^7.0.2",
-    "autoprefixer": "^10.4.21",
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
     "concurrently": "^9.2.0",
     "cross-env": "^7.0.3",
     "cssnano": "^7.1.0",
     "live-server": "^1.2.2",
     "postcss": "^8.5.6",
     "postcss-cli": "^11.0.1",
-    "postcss-import": "^16.1.1",
-    "tailwind-heropatterns": "^0.0.8",
     "tailwindcss": "^4.1.11"
   },
   "overrides": {

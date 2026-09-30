@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Plain-text résumé of Tanbir Mahmud — WordPress &amp; Front-end Developer, Dhaka, Bangladesh.">
+    <meta name="author" content="Tanbir Mahmud">
+    <!-- Same content as index.html, so point search engines at the styled page. -->
+    <link rel="canonical" href="https://mt-tanbir.github.io/resume-of-tanbir/">
+    <title>Tanbir Mahmud — Resume (print / ATS version)</title>
+
+    <!--
+      ATS-safe rendering that mirrors index.html.
+
+      This page is the "Download PDF" target. It deliberately reproduces the
+      styled page's geometry, type scale and vertical rhythm so the PDF reads as
+      the same document — portrait Letter, one column, the same six-level
+      hierarchy, dates and locations aligned right on the same baseline as the
+      thing they belong to. Only the *finish* is stripped: no webfont, no colour,
+      no icons.
+
+      Mirroring is done by sharing the numbers rather than eyeballing them. Root
+      font-size is 11px here exactly as it is in tailwind.css, and the sizes and
+      gaps below are the same rem tokens tailwind.config.js defines, so a change
+      there can be transcribed here directly.
+
+      What stays constrained, because these are the things that actually break
+      résumé parsers:
+
+        * No tables, no CSS multi-column, no floats, no absolute positioning, no
+          text boxes, no header/footer regions. Every two-up row is a flexbox
+          whose DOM order is the reading order, so extraction yields
+          "Softvence IT Ltd" then "Dhaka, Bangladesh", never the two interleaved.
+        * No icons. Every contact detail carries a literal word label ("Email:"),
+          because an icon extracts as nothing at all.
+        * A standard font stack rather than a webfont — no subsetting or custom
+          glyph encoding to garble the extracted characters.
+        * Ligatures off, plain hyphens instead of en dashes in date ranges, and
+          no middle dots — Arial's U+00B7 comes back from pdftotext as U+FFFD.
+        * Real h1/h2/h3/h4 in the order the outline should read. Section headings
+          are uppercased with text-transform, which Chrome bakes into the text
+          layer, so they extract as "WORK EXPERIENCE" — fine for a parser. They
+          are *not* letter-spaced: spaced text is emitted as a separately
+          positioned glyph run and extraction breaks words apart at arbitrary
+          points ("E D U C AT I O N").
+
+      Verify a build, don't assume:
+        pdftotext -layout out.pdf -   # visual order
+        pdftotext out.pdf -           # content-stream order
+    -->
+    <style>
+        /* Root is 12px, not the styled page's 11px — a deliberate divergence.
+           At an 11px root the shared rem scale lands body copy at 8.5pt and the
+           date column at 7.8pt, which is fine on a backlit screen and thin on
+           paper. 12px puts every role at or above ~9pt (the practical floor for
+           printed résumé text and for OCR), and the space that costs is bought
+           back from leading below rather than from margins or content. Every
+           other token is still the same rem value tailwind.config.js defines,
+           so the two pages stay in step. */
+        html {
+            font-size: 12px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        :root {
+            /* Type scale — tailwind.config.js `fontSize`.
+               Resulting print sizes at a 12px root (pt = px * 0.75):
+                 meta 12.0px/9.0pt · body 12.4px/9.3pt · sec 13.2px/9.9pt
+                 item 13.9px/10.4pt · title 15.8px/11.9pt · name 31.2px/23.4pt */
+            --t-meta: 1rem; /* not the styled page's 0.95rem: 0.95 lands at
+                               8.6pt here, and dates are the one thing a human
+                               skims for on paper. Sized level with body copy;
+                               it stays subordinate by being grey and
+                               right-aligned, not by being small. */
+            --t-body: 1.03rem;
+            --t-sec: 1.1rem;
+            --t-item: 1.16rem;
+            --t-title: 1.32rem;
+            --t-name: 2.6rem;
+
+            /* Vertical rhythm — tailwind.config.js `spacing`, with the two
+               innermost steps pulled in slightly. The type here is ~9% larger
+               than the styled page's, and rem gaps grew with it; trimming these
+               two keeps the gap-to-type ratio roughly where the styled page has
+               it and returns the ~15px that the larger type borrowed. The four
+               steps still differ from each other, which is what does the
+               grouping work. */
+            --g-sec: 0.9rem;
+            --g-head: 0.46rem;
+            --g-item: 0.46rem;
+            --g-line: 0.25rem;
+
+            /* Leading — tighter than tailwind.config.js `lineHeight`, which is
+               what pays for the larger root above. Bigger type on slightly
+               tighter leading reads better on paper than small type on open
+               leading, and it keeps the whole thing on one sheet. */
+            --l-name: 1.05;
+            --l-snugish: 1.26;
+            --l-normal: 1.26;
+            --l-copy: 1.26;
+
+            /* Grayscale stand-ins for the styled page's palette, chosen by ink
+               coverage rather than by how they look on a screen: a mono laser
+               renders a light grey as a dither pattern, which at 9pt turns
+               fuzzy and at 1px turns into a broken line. Nothing here falls
+               below ~57% coverage.
+                 ink · #1a1a1a 90%   body copy
+                 strong · #000 100%  name, section and entry headings
+                 role · #333  80%    role lines, contact details
+                 meta · #3f3f3f 75%  dates, locations, project domains
+                 rule · #6e6e6e 57%  the hairlines beside section headings */
+            --ink: #1a1a1a;
+            --ink-strong: #000;
+            --ink-role: #333;
+            --ink-meta: #3f3f3f;
+            --rule: #6e6e6e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 1.5rem 1rem 3rem;
+            background: #f4f4f4;
+            color: var(--ink);
+            font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+            font-size: var(--t-body);
+            line-height: var(--l-copy);
+            font-variant-ligatures: none;
+            letter-spacing: normal;
+            /* Keep the greys as authored. Browsers are allowed to lighten ink
+               when printing, which is exactly what the values above are chosen
+               to avoid. */
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        /* Letter portrait. Margins are pinned in inches rather than rem so the
+           type scale can move without moving the trim: 0.4in on all four sides,
+           the same margin index.html prints (3.5rem at its 11px root). Because
+           the screen box carries the geometry, the print rules only have to zero
+           the chrome — and a screenshot of this page is a faithful picture of
+           the PDF. */
+        .sheet {
+            width: 8.5in;
+            margin: 0 auto;
+            padding: 0.4in;
+            background: #fff;
+            border: 4px solid #e7e7e7;
+            border-radius: 1rem;
+        }
+
+        /* Toolbar — screen only, never printed. */
+        .bar {
+            width: 8.5in;
+            margin: 0 auto 0.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: flex-end;
+            font-size: var(--t-body);
+        }
+
+        .bar a,
+        .bar button {
+            font: inherit;
+            font-weight: 600;
+            padding: 0.4rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #155e75;
+            background: #155e75;
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .bar .ghost {
+            background: #fff;
+            color: #155e75;
+            border-color: #cfe3ea;
+        }
+
+        /* ---- Header ---------------------------------------------------------
+           Name and role left, contact right, matching index.html. No bottom
+           rule: the Summary heading's own rule sits just below it. */
+        .head {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem 2rem;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--g-sec);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: var(--t-name);
+            line-height: var(--l-name);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--ink-strong);
+        }
+
+        .role {
+            margin: 0.09rem 0 0;
+            font-size: var(--t-title);
+            line-height: var(--l-snugish);
+            font-weight: 700;
+            color: var(--ink-role);
+        }
+
+        /* Three rows filled column-major, so the block is three lines tall while
+           the DOM stays linear: reach-me details first, then the work. This is a
+           grid, not a table — nothing here is tabular data. */
+        .contact {
+            font-style: normal;
+        }
+
+        .contact ul {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-rows: repeat(3, auto);
+            column-gap: 1.5rem;
+            row-gap: 0.05rem;
+            margin: 0.15rem 0 0;
+            padding: 0;
+            list-style: none;
+            font-size: var(--t-body);
+            line-height: var(--l-normal);
+            color: var(--ink-role);
+        }
+
+        .contact b {
+            font-weight: 700;
+        }
+
+        /* ---- Sections ------------------------------------------------------- */
+        section {
+            margin-top: var(--g-sec);
+            break-inside: auto;
+        }
+
+        section:first-of-type {
+            margin-top: 0;
+        }
+
+        .sec-head {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: var(--g-head);
+            break-inside: avoid;
+        }
+
+        h2 {
+            margin: 0 0.6rem 0 0;
+            font-size: var(--t-sec);
+            /* Not line-height:1 — too tight, and the heading baseline ends up
+               close enough to the next row that pdftotext -layout merges the two
+               and pulls the following date up onto the heading line. */
+            line-height: var(--l-snugish);
+            font-weight: 700;
+            text-transform: uppercase;
+            /* No letter-spacing, deliberately. The styled page tracks these out
+               (tracking-widest), but Chrome emits a separately-positioned glyph
+               run for spaced text and extraction then breaks words apart at
+               unpredictable points — "EDUCATION" came out as "E D U C AT I O N".
+               Tracking is the one piece of the styled heading that cannot be
+               mirrored safely, so it is dropped rather than risked. */
+            letter-spacing: normal;
+            color: var(--ink-strong);
+        }
+
+        .rule {
+            flex: 1 1 auto;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        /* ---- Entries -------------------------------------------------------- */
+        /* Employer/date and title/date pairs. Flex, so the DOM order (label, then
+           its meta) is what a parser reads, regardless of where the meta lands
+           on the page. */
+        .row {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: var(--t-item);
+            line-height: var(--l-snugish);
+            font-weight: 700;
+            color: var(--ink-strong);
+        }
+
+        h4 {
+            margin: 0;
+            font-size: var(--t-body);
+            line-height: var(--l-snugish);
+            font-weight: 700;
+            color: var(--ink-role);
+        }
+
+        h4 .note {
+            font-weight: 400;
+            color: var(--ink-meta);
+        }
+
+        .meta {
+            flex-shrink: 0;
+            margin: 0;
+            font-size: var(--t-meta);
+            line-height: var(--l-normal);
+            color: var(--ink-meta);
+            text-align: right;
+        }
+
+        /* Keeps a hyphenated term on one line. pdftotext — and the several ATS
+           parsers built on the same poppler/pdfbox lineage — treat a hyphen at
+           a line end as hyphenation and join the halves, so a wrap landing
+           inside "cross-browser" extracts as "crossbrowser" and a recruiter's
+           search for the real term misses it. The wrap point moves whenever the
+           measure or copy changes, so protect the terms that are keywords
+           rather than chasing wherever the break happens to fall. */
+        .nb {
+            white-space: nowrap;
+        }
+
+        .entry {
+            margin-bottom: var(--g-item);
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        /* The role block sits indented under its employer, as on the styled
+           page. */
+        .sub {
+            padding-top: var(--g-line);
+            margin-left: 0.9rem;
+            break-inside: avoid;
+        }
+
+        .sub + .sub {
+            padding-top: var(--g-item);
+        }
+
+        p.body {
+            margin: var(--g-line) 0 0;
+            font-size: var(--t-body);
+            line-height: var(--l-copy);
+        }
+
+        section > p.body:first-of-type {
+            margin-top: 0;
+        }
+
+        /* list-outside equivalent: wrapped lines hang under the text, not under
+           the bullet. */
+        ul.bullets {
+            margin: var(--g-line) 0 0;
+            padding-left: 0.875rem;
+            list-style: disc outside;
+            line-height: var(--l-copy);
+        }
+
+        ul.bullets li {
+            margin-bottom: var(--g-line);
+        }
+
+        ul.bullets li:last-child {
+            margin-bottom: 0;
+        }
+
+        ul.plain {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            line-height: var(--l-copy);
+        }
+
+        ul.plain li {
+            margin-bottom: var(--g-line);
+        }
+
+        ul.plain li:last-child {
+            margin-bottom: 0;
+        }
+
+        ul.plain b,
+        .stack {
+            font-weight: 700;
+            color: var(--ink-strong);
+        }
+
+        article {
+            margin-bottom: var(--g-item);
+            break-inside: avoid;
+        }
+
+        article:last-child {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        h2,
+        h3,
+        h4 {
+            break-after: avoid;
+        }
+
+        @media print {
+            /* The sheet already carries the Letter geometry and the padding, so
+               the page box just gets out of the way — same arrangement as
+               index.html. */
+            @page {
+                size: letter portrait;
+                margin: 0;
+            }
+
+            body {
+                padding: 0;
+                background: #fff;
+            }
+
+            .sheet {
+                margin: 0;
+                border: 0;
+                border-radius: 0;
+            }
+
+            .bar {
+                display: none !important;
+            }
+
+            a {
+                text-decoration: none;
+            }
+        }
+
+        /* Below Letter width, drop the fixed sheet so the page is still readable
+           on a phone. Print output is unaffected. */
+        @media screen and (max-width: 8.6in) {
+            .sheet,
+            .bar {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .sheet {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bar">
+        <button type="button" onclick="window.print()">Save as PDF</button>
+        <a class="ghost" href="./index.html">Styled version</a>
+    </div>
+
+    <main class="sheet">
+        <header class="head">
+            <div>
+                <h1>Tanbir Mahmud</h1>
+                <p class="role">WordPress &amp; Front-end Developer</p>
+            </div>
+            <address class="contact">
+                <ul>
+                    <li><b>Location:</b> Dhaka, Bangladesh</li>
+                    <li><b>Email:</b> <a href="mailto:mtanbir.dev@gmail.com">mtanbir.dev@gmail.com</a></li>
+                    <li><b>Phone:</b> <a href="tel:+8801756723072">+880 1756-723072</a></li>
+                    <li><b>Portfolio:</b> <a
+                            href="https://tanbir-portfolio-sigma.vercel.app/">tanbir-portfolio-sigma.vercel.app</a></li>
+                    <li><b>LinkedIn:</b> <a
+                            href="https://www.linkedin.com/in/mahmud-tanbir/">linkedin.com/in/mahmud-tanbir</a></li>
+                    <li><b>GitHub:</b> <a href="https://github.com/mt-tanbir">github.com/mt-tanbir</a></li>
+                </ul>
+            </address>
+        </header>
+
+        <section>
+            <div class="sec-head">
+                <h2>Summary</h2>
+                <span class="rule"></span>
+            </div>
+            <p class="body">WordPress and front-end developer who ships client sites end to end - and keeps them
+                running. Two and a half years of Elementor and WooCommerce builds for UK, EU, and US clients, with
+                EU VAT and Widerrufsrecht compliance, plus DNS, hosting, SSL, malware remediation, and on-page SEO
+                behind them. Front-end work cut page load time 10% and lifted engagement 15%.</p>
+        </section>
+
+        <section>
+            <div class="sec-head">
+                <h2>Work Experience</h2>
+                <span class="rule"></span>
+            </div>
+
+            <div class="entry">
+                <div class="row">
+                    <h3>Softvence IT Ltd</h3>
+                    <p class="meta">Dhaka, Bangladesh</p>
+                </div>
+                <div class="sub">
+                    <div class="row">
+                        <h4>Executive, WordPress (Web Developer)</h4>
+                        <p class="meta">Sept 2025 - Present</p>
+                    </div>
+                    <ul class="bullets">
+                        <li>Build and maintain WordPress sites for international clients with Elementor, WooCommerce, and
+                            LearnDash, adding custom functionality where page-builder features fall short.</li>
+                        <li>Own launch and post-launch infrastructure - domain and DNS, hosting migrations, SSL, backups
+                            - and remediate malware on compromised sites, restoring them to a clean, hardened state.</li>
+                        <li>Configure SEO plugins and on-page structure - metadata, schema, sitemaps, redirects - keeping
+                            client sites crawlable and consistently indexed.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="row">
+                    <h3>Newex Agency</h3>
+                    <p class="meta">Dhaka, Bangladesh</p>
+                </div>
+                <div class="sub">
+                    <div class="row">
+                        <h4>Jr. Front-end Developer <span class="note">(promoted from Web Development Intern)</span></h4>
+                        <p class="meta">July 2024 - July 2025</p>
+                    </div>
+                    <ul class="bullets">
+                        <li>Developed and maintained 6+ responsive web interfaces in HTML, CSS, JavaScript, Tailwind CSS,
+                            and Bootstrap, reducing page load time by 10% and improving mobile usability scores.</li>
+                        <li>Designed and customized WordPress and Elementor sites, including Top Expert Cleaner, cutting
+                            build time by 20% through reusable templates.</li>
+                        <li>Built Eventdia, an internal event management platform in Tailwind CSS and JavaScript, and
+                            added filtering and tagging to product review datasets that increased user engagement by
+                            15%.</li>
+                    </ul>
+                </div>
+                <div class="sub">
+                    <div class="row">
+                        <h4>Web Development Intern</h4>
+                        <p class="meta">Jan 2024 - June 2024</p>
+                    </div>
+                    <ul class="bullets">
+                        <li>Developed the Cargopoint logistics template in HTML, Bootstrap, and jQuery, approved on
+                            ThemeForest against its coding and UX review standards, and supported client sites (Keylodge
+                            Living, Mobsmile, FRANKENDRIKAT) with responsive layouts and <span class="nb">cross-browser</span> fixes.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="sec-head">
+                <h2>Selected Projects</h2>
+                <span class="rule"></span>
+            </div>
+
+            <!-- Domain sits right of the title, as on the styled page, and is the
+                 visible link text so it survives flattening to plain text. -->
+            <article>
+                <div class="row">
+                    <h3>Bedford Autohouse - UK Used-Car Dealership</h3>
+                    <p class="meta"><a href="https://bedfordautohouse.co.uk/">bedfordautohouse.co.uk</a></p>
+                </div>
+                <p class="body"><span class="stack">WordPress, Elementor Pro, WooCommerce</span> - WooCommerce vehicle
+                    inventory with per-vehicle specs (mileage, MOT, service history), brand browsing, and an Elementor
+                    popup valuation form.</p>
+            </article>
+
+            <article>
+                <div class="row">
+                    <h3>The Gee Team - Houston Real Estate</h3>
+                    <p class="meta"><a href="https://thegeeteam.com/">thegeeteam.com</a></p>
+                </div>
+                <p class="body"><span class="stack">WordPress, Elementor, Lofty IDX</span> - IDX integration surfacing
+                    live HAR MLS listings, with city-filtered search, listing detail pages, a client portal, and
+                    lead-capture forms.</p>
+            </article>
+
+            <article>
+                <div class="row">
+                    <h3>Bau Sauber - German Construction-Supply Trade Shop</h3>
+                    <p class="meta"><a href="https://bau-sauber.com/">bau-sauber.com</a></p>
+                </div>
+                <p class="body"><span class="stack">WordPress, Elementor, WooCommerce Germanized</span> - German-language
+                    trade store: variable products across six categories, <span class="nb">net-price</span> VAT display, Widerrufsrecht
+                    compliance, and AJAX search.</p>
+            </article>
+
+            <article>
+                <div class="row">
+                    <h3>Luxe Mantra - Irish D2C Skincare Store</h3>
+                    <p class="meta"><a href="https://luxemantra.ie/">luxemantra.ie</a></p>
+                </div>
+                <p class="body"><span class="stack">WordPress, Elementor Pro, WooCommerce, WooPayments</span> - Three
+                    products plus two bundle SKUs, VAT-inclusive euro pricing, card checkout, Meta catalogue sync, and
+                    the full EU policy set.</p>
+            </article>
+        </section>
+
+        <section>
+            <div class="sec-head">
+                <h2>Education</h2>
+                <span class="rule"></span>
+            </div>
+            <article>
+                <div class="row">
+                    <h3>B.Sc. in Computer Science and Engineering (CSE)</h3>
+                    <p class="meta">2019 - 2023</p>
+                </div>
+                <!-- Deliberately only ONE right-aligned meta in this section. With
+                     two (dates here, location on the line below) Chrome coalesced
+                     the two identically-styled runs in the content stream and the
+                     dates extracted after the degree text instead of beside it.
+                     Location folds into the university line, which reads better as
+                     plain text regardless. Commas, not the styled page's
+                     &middot;: Arial's middle dot comes back as U+FFFD.
+
+                     Known residual: "2019 - 2023" is baseline-aligned with the
+                     degree (verified: bottom 822.8 vs 823.0), but Chrome still
+                     paints it after the section's block text, so `pdftotext
+                     -layout` prints it one row high, on the EDUCATION line. All
+                     the data is present and in-section, and raw-mode extraction
+                     keeps it adjacent, so this is cosmetic in one extraction mode.
+                     Nesting it to match the Work Experience structure was tried
+                     and made no difference — it is Chrome's paint order, not the
+                     markup. -->
+                <p class="body">CCN University of Science &amp; Technology, Cumilla, Bangladesh &nbsp;
+                    <b>CGPA:</b> 3.63 out of 4.00
+                </p>
+            </article>
+        </section>
+
+        <section>
+            <div class="sec-head">
+                <h2>Skills</h2>
+                <span class="rule"></span>
+            </div>
+            <!-- Each label ends with a real ": " inside the text, not just visual
+                 weight, so "WordPress: Elementor" survives extraction. -->
+            <ul class="plain">
+                <li><b>WordPress:</b> Elementor, WooCommerce, LearnDash, theme customization</li>
+                <li><b>Front-end:</b> HTML5, CSS3, JavaScript, jQuery, Bootstrap, Tailwind CSS (familiar: React, PHP)
+                </li>
+                <li><b>Web Ops &amp; SEO:</b> Domain and DNS, hosting migration, SSL, malware remediation, on-page SEO
+                </li>
+                <li><b>Tools:</b> Git and GitHub, VS Code, Figma, npm, Chrome DevTools</li>
+                <li><b>Languages:</b> Bengali (native), English (professional working proficiency)</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        // index.html links here with ?print=1 so "Download PDF" goes straight to
+        // the browser's save-as-PDF dialog on the plain version.
+        if (new URLSearchParams(location.search).has("print")) {
+            addEventListener("load", function () {
+                setTimeout(function () { window.print(); }, 250);
+            });
+        }
+    </script>
+</body>
+
+</html>
